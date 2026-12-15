@@ -1,0 +1,62 @@
+notation crows-foot
+
+Plante [icon: leaf, color: green] {
+  id int pk
+  nom string not null
+  prix_vente decimal not null 
+  stock int not null 
+  seuil_alerte int not null 
+  categorie_id int fk not null
+}
+
+Categorie [icon: tag, color: purple] {
+  id int pk
+  nom string unique not null
+}
+
+Fournisseur [icon: truck, color: orange] {
+  id int pk
+  nom string not null
+  numero_telephone string not null
+  ville string not null
+}
+
+Plante_Fournisseur [icon: link, color: yellow] {
+  plante_id int pk fk
+  fournisseur_id int pk fk
+  prix_achat decimal not null 
+}
+
+Client [icon: user, color: blue] {
+  id int pk
+  nom string not null
+  ville string not null
+  numero_telephone string not null
+  email string unique not null
+}
+
+Commande [icon: shopping-cart, color: red] {
+  id int pk
+  client_id int fk not null
+  date_commande date not null
+  statut enum(pending,delivered,canceled) not null
+}
+
+Ligne_Commande [icon: list, color: pink] {
+  commande_id int pk fk
+  plante_id int pk fk
+  quantite int not null 
+  prix_unitaire decimal not null 
+}
+
+// Relations
+
+Plante.categorie_id > Categorie.id
+
+Plante_Fournisseur.plante_id > Plante.id
+Plante_Fournisseur.fournisseur_id > Fournisseur.id
+
+Commande.client_id > Client.id
+
+Ligne_Commande.commande_id > Commande.id
+Ligne_Commande.plante_id > Plante.id
